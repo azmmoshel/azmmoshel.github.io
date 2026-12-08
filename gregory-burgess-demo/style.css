@@ -42,3 +42,4 @@ h2{font-size:clamp(26px,3.2vw,44px);font-weight:300}h3{font-size:clamp(20px,2vw,
 @media(max-width:900px){.hero,.intro,.stats,.two,.two.rev,.pjb,.ft{grid-template-columns:1fr}.hf img{border-radius:4px 80px 4px 80px}.hf figcaption{text-align:left}.cards.three{grid-template-columns:1fr 1fr}.ft nav{justify-content:flex-start}#lectures .cols,.gal{columns:1}.ylist .yr{grid-template-columns:1fr;gap:6px}.two.rev .im{order:2}
 .mb{display:block}.nav nav{display:none}.nav nav.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--bg);padding:16px var(--m) 24px;gap:14px;border-bottom:1px solid var(--ln);font-size:17px}.brand{font-size:17px}.bm{width:18px;height:18px}.brand em{display:none}}
 @media(max-width:560px){.cards,.cards.three{grid-template-columns:1fr}.pn a{font-size:18px}}
+.prose hr{border:0;border-top:1px solid var(--ln);margin:1.2em 0}
