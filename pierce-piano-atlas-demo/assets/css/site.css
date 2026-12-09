@@ -99,3 +99,4 @@ footer.site .legal{border-top:1px solid #3a322a;margin-top:30px;padding-top:18px
 @media(max-width:560px){.tiles{grid-template-columns:1fr}.topbar .r{display:none}.hero .wrap{padding-top:40px;padding-bottom:40px}.grid{grid-template-columns:1fr 1fr;gap:10px}.pc .im{height:84px}.grid.list .pc .im{width:110px}form.f .g2{grid-template-columns:1fr}footer.site .g{grid-template-columns:1fr}}
 
 .cat-shell.detail{display:block}
+.btn.ghost.dark,.btn.ghost.dark:hover{background:transparent;color:var(--ink);border-color:var(--ink)}.btn.ghost.dark:hover{background:#efe6d3}
