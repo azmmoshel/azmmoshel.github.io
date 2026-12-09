@@ -25,8 +25,10 @@ function searchProducts(toks,limit){
 window.PPA.searchPages=searchPages;window.PPA.searchProducts=searchProducts;
 // nav
 document.addEventListener('DOMContentLoaded',function(){
-  var b=document.querySelector('.burger'),n=document.querySelector('nav.main');
+  var mb=document.querySelector('.mbar');if(mb){var tg=function(){mb.classList.toggle('show',window.scrollY>520)};window.addEventListener('scroll',tg,{passive:true});tg()}
+  var b=document.querySelector('.burger'),n=document.querySelector('.navbar');
   if(b)b.addEventListener('click',function(){n.classList.toggle('open');b.setAttribute('aria-expanded',n.classList.contains('open'))});
+  var hs=document.getElementById('hs');if(hs)hs.addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('hsq').value.trim();location.href='catalog.html#/'+(v?'?q='+encodeURIComponent(v):'')});
   var inp=document.getElementById('q'),sug=document.getElementById('sug'),t=null,idx=-1;
   if(!inp)return;
   function render(){
@@ -37,8 +39,8 @@ document.addEventListener('DOMContentLoaded',function(){
       var h='';
       if(pg.length){h+='<h6>Pages</h6>';pg.forEach(function(p){h+='<a href="'+p.u+'"><span>'+esc(p.t)+'<small>'+esc(p.d||'')+'</small></span></a>'})}
       if(pr.rows.length){h+='<h6>Decals &amp; products</h6>';pr.rows.forEach(function(r){h+='<a href="catalog.html#/p/'+r[0]+'"><img src="'+imgsrc(r[10])+'" alt="" loading="lazy"><span>'+esc(r[3])+'<small>'+(r[2]?'No. '+esc(r[2])+' · ':'')+esc(r[4]||CATN[r[1]])+' · '+money(r[9])+'</small></span></a>'})}
-      if(!pg.length&&!pr.rows.length)h='<h6>No results</h6><a href="catalog.html"><span>Browse the full catalog<small>Use the filters to narrow by type, finish, size and price</small></span></a>';
-      else h+='<a class="all" href="search.html?q='+encodeURIComponent(q)+'">See all results ('+(pg.length+pr.total)+'+)</a>';
+      if(!pg.length&&!pr.rows.length)h='<h6>No results</h6><a href="custom-order.html?name='+encodeURIComponent(q)+'"><span><b>Can’t find your decal? Order a custom one</b><small>We make one-of-a-kind decals to your specifications</small></span></a><a href="catalog.html"><span>Browse the full catalog<small>Use the filters to narrow by type, finish, size and price</small></span></a>';
+      else h+='<a class="all" href="search.html?q='+encodeURIComponent(q)+'">See all results ('+(pg.length+pr.total)+'+)</a><a class="all" href="custom-order.html?name='+encodeURIComponent(q)+'" style="font-weight:500">Not what you need? Order a custom decal →</a>';
       sug.innerHTML=h;sug.classList.add('open');idx=-1})}
   inp.addEventListener('input',function(){clearTimeout(t);t=setTimeout(render,160)});
   inp.addEventListener('focus',function(){load()});

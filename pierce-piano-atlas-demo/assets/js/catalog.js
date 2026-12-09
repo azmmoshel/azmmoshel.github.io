@@ -72,7 +72,7 @@ function list(){
   var sl=rows.slice((S.page-1)*PER,S.page*PER);
   var h='<div class="bar"><span class="cnt">'+rows.length.toLocaleString()+' of '+D.length.toLocaleString()+' items</span><span style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn dark fbtn" id="ftog">Filters</button><select data-f="sort" aria-label="Sort"><option value="name">Sort: Name A–Z</option><option value="number">Decal number</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="size-asc">Size: small to large</option><option value="size-desc">Size: large to small</option></select><select data-f="view" aria-label="View"><option value="grid">Grid</option><option value="list">List</option></select></span></div>';
   h+=chips();
-  h+=sl.length?'<div class="grid'+(S.view=='list'?' list':'')+'">'+sl.map(card).join('')+'</div>':'<div class="card"><b>No items match these filters.</b><p>Try removing a filter, or <a href="#/" id="clr2">clear all filters</a>.</p></div>';
+  h+=sl.length?'<div class="grid'+(S.view=='list'?' list':'')+'">'+sl.map(card).join('')+'</div>':'<div class="card"><b>No items match these filters.</b><p>Try removing a filter, or <a href="#/" id="clr2">clear all filters</a>.</p><div class="cust-box"><div><b>Can’t find your decal? Order a custom one.</b><span>We manufacture one-of-a-kind decals to your specifications for any name.</span></div><a class="btn dark" href="custom-order.html'+(S.q?'?name='+encodeURIComponent(S.q):'')+'">Order a custom decal →</a></div></div>';
   h+=pager(rows.length,pages);
   res.innerHTML=h;
   var so=res.querySelector('[data-f=sort]');so.value=S.sort;res.querySelector('[data-f=view]').value=S.view;
@@ -91,7 +91,7 @@ function detail(id){
   h+='</dl>';
   if(isb){var b=BK[r[0]];if(b){h+='<div class="bdesc">'+b.desc+'</div><ul class="tick">'+b.details.map(function(d){return '<li>'+E(d)+'</li>'}).join('')+'</ul>'}}
   h+='<div class="btns"><a class="btn" target="_blank" rel="noopener" href="'+PPA.orig(r)+'">Order on the original site</a><a class="btn ghost dark" style="color:#14110e" href="contact.html">Phone, fax or email an order</a></div>';
-  h+='<p class="note" style="margin-top:18px">Checkout, cart and payment stay on the original Pierce Piano Atlas shop. Questions about a specific decal: 505-296-5499 · <a href="mailto:sales@decalsforpianos.com">sales@decalsforpianos.com</a>.</p></div></div>';
+  h+='<p class="note" style="margin-top:18px">Checkout, cart and payment stay on the original Pierce Piano Atlas shop. Questions about a specific decal: 505-296-5499 · <a href="mailto:sales@decalsforpianos.com">sales@decalsforpianos.com</a>.</p>'+(isb?'':'<div class="cust-box"><div><b>Can’t find your decal? Order a custom one.</b><span>One-of-a-kind decals made to your specifications — see the steps and send your request.</span></div><a class="btn dark" href="custom-order.html">Order a custom decal →</a></div>')+'</div></div>';
   res.innerHTML=h;fil.style.display='none';document.querySelector('.cat-shell').classList.add('detail')}
 function dl(k,v){return v?'<dt>'+k+'</dt><dd>'+E(v)+'</dd>':''}
 function route(push){
